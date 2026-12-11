@@ -5,7 +5,7 @@ table _Measures
 	/// Population in the latest year of the current selection.
 	measure 'Total Population' =
 			VAR _y = MAX ( 'Year'[Year] )
-			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y )
+			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y )
 		formatString: #,0
 		displayFolder: 1. Population
 		lineageTag: 6678f8b0-5b0e-5175-8e20-d94144a968ab
@@ -13,7 +13,7 @@ table _Measures
 	/// Population in the first year of the current selection.
 	measure 'Population (Start Year)' =
 			VAR _y0 = MIN ( 'Year'[Year] )
-			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y0 )
+			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y0 )
 		formatString: #,0
 		displayFolder: 1. Population
 		lineageTag: 96088b19-b102-5908-9a0b-022a9800d1cf
@@ -41,7 +41,7 @@ table _Measures
 	/// Change versus the previous year.
 	measure 'YoY Growth %' =
 			VAR _y = MAX ( 'Year'[Year] )
-			VAR _prev = CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y - 1 )
+			VAR _prev = CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y - 1 )
 			RETURN IF ( NOT ISBLANK ( _prev ), DIVIDE ( [Total Population] - _prev, _prev ) )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 1. Population
@@ -88,7 +88,7 @@ table _Measures
 	/// Males in the latest selected year (national level; not split by region).
 	measure Males =
 			VAR _y = MAX ( 'Year'[Year] )
-			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Male" ) )
+			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Male" ) )
 		formatString: #,0
 		displayFolder: 3. Gender
 		lineageTag: 6283b840-5b58-5e63-83e2-59367dcce771
@@ -96,7 +96,7 @@ table _Measures
 	/// Females in the latest selected year (national level; not split by region).
 	measure Females =
 			VAR _y = MAX ( 'Year'[Year] )
-			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Female" ) )
+			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Female" ) )
 		formatString: #,0
 		displayFolder: 3. Gender
 		lineageTag: 6f62b352-2f77-5227-8ea6-8f5dff13b11a

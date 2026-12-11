@@ -43,10 +43,10 @@ LATEST = "VAR _y = MAX ( 'Year'[Year] )"
 MEASURES = [
  ("1. Population", "Total Population", "#,0", "Population in the latest year of the current selection.", f'''
 {LATEST}
-RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y )'''),
+RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y )'''),
  ("1. Population", "Population (Start Year)", "#,0", "Population in the first year of the current selection.", '''
 VAR _y0 = MIN ( 'Year'[Year] )
-RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y0 )'''),
+RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y0 )'''),
  ("1. Population", "Net Change", "+#,0;-#,0;0", "Population added between the first and last selected year.", '''
 [Total Population] - [Population (Start Year)]'''),
  ("1. Population", "Growth %", "+0.0%;-0.0%;0.0%", "Total growth between the first and last selected year.", '''
@@ -56,7 +56,7 @@ VAR _n = MAX ( 'Year'[Year] ) - MIN ( 'Year'[Year] )
 RETURN IF ( _n > 0, ( [Total Population] / [Population (Start Year)] ) ^ ( 1 / _n ) - 1 )'''),
  ("1. Population", "YoY Growth %", "+0.0%;-0.0%;0.0%", "Change versus the previous year.", f'''
 {LATEST}
-VAR _prev = CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y - 1 )
+VAR _prev = CALCULATE ( SUM ( RegionPopulation[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y - 1 )
 RETURN IF ( NOT ISBLANK ( _prev ), DIVIDE ( [Total Population] - _prev, _prev ) )'''),
  ("1. Population", "Share of Kingdom %", "0.0%", "Share of the national population living in the region(s) in context.", '''
 DIVIDE ( [Total Population], CALCULATE ( [Total Population], REMOVEFILTERS ( Regions ) ) )'''),
@@ -73,10 +73,10 @@ VAR _t = ADDCOLUMNS ( VALUES ( 'Year'[Year] ), "@p", [Non-Saudi Population] )
 RETURN MAXX ( TOPN ( 1, _t, [@p], DESC ), 'Year'[Year] )'''),
  ("3. Gender", "Males", "#,0", "Males in the latest selected year (national level; not split by region).", f'''
 {LATEST}
-RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Male" ) )'''),
+RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Male" ) )'''),
  ("3. Gender", "Females", "#,0", "Females in the latest selected year (national level; not split by region).", f'''
 {LATEST}
-RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Female" ) )'''),
+RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), REMOVEFILTERS ( 'Year' ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Female" ) )'''),
  ("3. Gender", "Sex Ratio", "0", "Males per 100 females.", '''
 DIVIDE ( [Males], [Females] ) * 100'''),
  ("3. Gender", "Male Share %", "0.0%", "Males as a share of the population.", '''

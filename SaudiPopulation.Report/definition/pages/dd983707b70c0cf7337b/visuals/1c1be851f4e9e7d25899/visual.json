@@ -3,9 +3,9 @@
   "name": "1c1be851f4e9e7d25899",
   "position": {
     "x": 78,
-    "y": 139,
+    "y": 143,
     "z": 3000,
-    "height": 62,
+    "height": 64,
     "width": 137.0,
     "tabOrder": 3000
   },
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Census Population",
-              "displayName": "Population, census 2022"
+              "displayName": "Population (2022)"
             }
           ]
         }

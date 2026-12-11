@@ -9,9 +9,9 @@ HEADER_H = 64
 NAV = [("Overview", "layout-dashboard"), ("Regions", "map"), ("Nationality & Gender", "users"), ("Age 2022", "baby")]
 NAV_X1, NAV_Y, NAV_H = 1256, 16, 32
 NAV_W = [104, 98, 178, 104]
-STRIP_Y, STRIP_H = 72, 52
-KPI_Y, KPI_H = 134, 72
-ROW1_Y, ROW2_Y, ROW_H = 216, 464, 240
+STRIP_Y, STRIP_H = 72, 60
+KPI_Y, KPI_H = 142, 66
+ROW1_Y, ROW2_Y, ROW_H = 218, 466, 238
 TALL_H = ROW2_Y + ROW_H - ROW1_Y
 PANEL_HEAD = 36
 
@@ -95,7 +95,7 @@ PAGES = [
                 dict(title="Males per 100 females, by nationality", icon="scale", type="clusteredBarChart", cat=("Nationality", "Nationality"),
                      ys=["Sex Ratio"])])]),
  dict(key="age", title="Age structure, census 2022", slicers=0,
-      kpis=[("Census Population", "Population, census 2022", "users", "green"), ("Under 30 %", "Aged under 30", "baby", "sand"),
+      kpis=[("Census Population", "Population (2022)", "users", "green"), ("Under 30 %", "Aged under 30", "baby", "sand"),
             ("Children 0-14 %", "Children 0-14", "smile", "teal"), ("Working Age 15-64 %", "Working age 15-64", "briefcase", "green"),
             ("Aged 65+ %", "Aged 65 and over", "heart-handshake", "clay"), ("Median Age", "Median age", "cake", "ink")],
       rows=[(ROW1_Y, TALL_H, [0.5, 0.5], [

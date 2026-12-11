@@ -94,11 +94,11 @@ def build():
         for (x, y, w, h), (label, _ic, t, c_, _w, mode) in zip(slicer_boxes(page["slicers"]), SLICERS):
             objs = {"data": [{"properties": {"mode": s(mode)}}], "header": [{"properties": {"show": b(False)}}],
                     "items": [{"properties": {"fontColor": color(C["ink"]), "textSize": d(9)}}]}
-            items.append(("slicer", (x + 6, y + 20, w - 12, h - 22), {"Values": P(col(t, c_))}, objs, None, None, "sync_" + label, True))
+            items.append(("slicer", (x + 6, y + 14, w - 12, h - 15), {"Values": P(col(t, c_))}, objs, None, None, "sync_" + label, True))
         for (x, y, w, h), (m, label, _ic, _t) in zip(kpi_boxes(), page["kpis"]):
             objs = {"labels": [{"properties": {"fontSize": d(19), "color": color(C["green"]), "fontFamily": s("Segoe UI Semibold")}}],
                     "categoryLabels": [{"properties": {"show": b(True), "fontSize": d(9), "color": color(C["muted"])}}]}
-            items.append(("card", (x + 54, y + 5, w - 60, h - 10), {"Values": P((mea(m), label))}, objs, None, None, None, True))
+            items.append(("card", (x + 54, y + 1, w - 60, h - 2), {"Values": P((mea(m), label))}, objs, None, None, None, True))
         for (ry, rh, weights, specs) in page["rows"]:
             for spec, box in zip(specs, row(weights, ry, rh)):
                 t, ib, q, objs, srt = chart_visual(spec, box)
