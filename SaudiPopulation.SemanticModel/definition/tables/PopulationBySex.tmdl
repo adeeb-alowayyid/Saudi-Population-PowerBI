@@ -1,0 +1,62 @@
+/// National population by year, nationality and sex, 2010-2022 (fact).
+table PopulationBySex
+	lineageTag: ff085273-2279-55ac-8ddf-862117c8e70f
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 10079ba1-74c4-527c-9293-efeb6dedd886
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nationality
+		dataType: string
+		isHidden
+		lineageTag: bd239d09-7a03-52d6-a676-92293609fdb7
+		summarizeBy: none
+		sourceColumn: Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		isHidden
+		lineageTag: 9cb1d3de-f9f6-537a-a680-d000d103257d
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8703a5c1-13e0-5a87-9eec-d560ad019fdd
+		summarizeBy: sum
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PopulationBySex = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\population_by_sex.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" culture so ISO dates and decimals parse the same on any regional setting (e.g. ar-SA)
+				    Typed = Table.TransformColumnTypes(
+				      Promoted,
+				      {
+				        {"Year", Int64.Type},
+				        {"Nationality", type text},
+				        {"Sex", type text},
+				        {"Population", Int64.Type}
+				      },
+				      "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

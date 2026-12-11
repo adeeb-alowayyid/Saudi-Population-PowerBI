@@ -1,0 +1,236 @@
+/// Central home for all DAX measures, grouped in display folders.
+table _Measures
+	lineageTag: 31ed2b72-89b8-5f6c-9cff-ae34616e746b
+
+	/// Population in the latest year of the current selection.
+	measure 'Total Population' =
+			VAR _y = MAX ( 'Year'[Year] )
+			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y )
+		formatString: #,0
+		displayFolder: 1. Population
+		lineageTag: 6678f8b0-5b0e-5175-8e20-d94144a968ab
+
+	/// Population in the first year of the current selection.
+	measure 'Population (Start Year)' =
+			VAR _y0 = MIN ( 'Year'[Year] )
+			RETURN CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y0 )
+		formatString: #,0
+		displayFolder: 1. Population
+		lineageTag: 96088b19-b102-5908-9a0b-022a9800d1cf
+
+	/// Population added between the first and last selected year.
+	measure 'Net Change' = [Total Population] - [Population (Start Year)]
+		formatString: +#,0;-#,0;0
+		displayFolder: 1. Population
+		lineageTag: e974d5f1-50dc-5fff-9094-c7891ba41bd1
+
+	/// Total growth between the first and last selected year.
+	measure 'Growth %' = DIVIDE ( [Net Change], [Population (Start Year)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1. Population
+		lineageTag: 74bbf649-37cc-59e5-ac4e-289b00665600
+
+	/// Compound annual growth rate (CAGR) across the selected years.
+	measure 'Avg Annual Growth %' =
+			VAR _n = MAX ( 'Year'[Year] ) - MIN ( 'Year'[Year] )
+			RETURN IF ( _n > 0, ( [Total Population] / [Population (Start Year)] ) ^ ( 1 / _n ) - 1 )
+		formatString: 0.00%
+		displayFolder: 1. Population
+		lineageTag: e9ff646c-5e54-55a6-b311-463572920bd9
+
+	/// Change versus the previous year.
+	measure 'YoY Growth %' =
+			VAR _y = MAX ( 'Year'[Year] )
+			VAR _prev = CALCULATE ( SUM ( RegionPopulation[Population] ), 'Year'[Year] = _y - 1 )
+			RETURN IF ( NOT ISBLANK ( _prev ), DIVIDE ( [Total Population] - _prev, _prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1. Population
+		lineageTag: 10ffa5dc-87da-5197-bba8-fd7b9c106aec
+
+	/// Share of the national population living in the region(s) in context.
+	measure 'Share of Kingdom %' = DIVIDE ( [Total Population], CALCULATE ( [Total Population], REMOVEFILTERS ( Regions ) ) )
+		formatString: 0.0%
+		displayFolder: 1. Population
+		lineageTag: 1d193a77-78d1-58b8-8a74-26bd8743756d
+
+	/// Saudi nationals.
+	measure 'Saudi Population' = CALCULATE ( [Total Population], KEEPFILTERS ( Nationality[Nationality] = "Saudi" ) )
+		formatString: #,0
+		displayFolder: 2. Nationality
+		lineageTag: 086fa857-4828-533d-aaf9-919dc8e30cf7
+
+	/// Non-Saudi residents.
+	measure 'Non-Saudi Population' = CALCULATE ( [Total Population], KEEPFILTERS ( Nationality[Nationality] = "Non-Saudi" ) )
+		formatString: #,0
+		displayFolder: 2. Nationality
+		lineageTag: 7d1ec527-54a0-5a45-911b-4fde50010b03
+
+	/// Saudi nationals as a share of the population.
+	measure 'Saudi Share %' = DIVIDE ( [Saudi Population], [Total Population] )
+		formatString: 0.0%
+		displayFolder: 2. Nationality
+		lineageTag: 477b8186-057d-5f1d-bc3a-3359093e8d37
+
+	/// Highest non-Saudi population in any year of the selection.
+	measure 'Non-Saudi Peak' = MAXX ( VALUES ( 'Year'[Year] ), [Non-Saudi Population] )
+		formatString: #,0
+		displayFolder: 2. Nationality
+		lineageTag: f22e81f0-7e00-5aee-b57d-8535a2e84450
+
+	/// Year in which the non-Saudi population peaked.
+	measure 'Non-Saudi Peak Year' =
+			VAR _t = ADDCOLUMNS ( VALUES ( 'Year'[Year] ), "@p", [Non-Saudi Population] )
+			RETURN MAXX ( TOPN ( 1, _t, [@p], DESC ), 'Year'[Year] )
+		formatString: 0
+		displayFolder: 2. Nationality
+		lineageTag: 88d682e0-4360-565b-9dcd-ddab296d4cb5
+
+	/// Males in the latest selected year (national level; not split by region).
+	measure Males =
+			VAR _y = MAX ( 'Year'[Year] )
+			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Male" ) )
+		formatString: #,0
+		displayFolder: 3. Gender
+		lineageTag: 6283b840-5b58-5e63-83e2-59367dcce771
+
+	/// Females in the latest selected year (national level; not split by region).
+	measure Females =
+			VAR _y = MAX ( 'Year'[Year] )
+			RETURN CALCULATE ( SUM ( PopulationBySex[Population] ), 'Year'[Year] = _y, KEEPFILTERS ( Sex[Sex] = "Female" ) )
+		formatString: #,0
+		displayFolder: 3. Gender
+		lineageTag: 6f62b352-2f77-5227-8ea6-8f5dff13b11a
+
+	/// Males per 100 females.
+	measure 'Sex Ratio' = DIVIDE ( [Males], [Females] ) * 100
+		formatString: 0
+		displayFolder: 3. Gender
+		lineageTag: 6f1deba4-e08a-570f-ba14-6a2f4036da4f
+
+	/// Males as a share of the population.
+	measure 'Male Share %' = DIVIDE ( [Males], [Males] + [Females] )
+		formatString: 0.0%
+		displayFolder: 3. Gender
+		lineageTag: 6f7751ef-e324-5c6b-817d-a3ca2959c6eb
+
+	/// Census 2022 population in the age-structure table.
+	measure 'Census Population' = SUM ( AgePyramid[Population] )
+		formatString: #,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 7c60f6ca-8c2f-52e5-9e48-f97a773395b7
+
+	/// Males drawn to the left of the pyramid (negative values, shown positive).
+	measure 'Pyramid Males' = - CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Male" ) )
+		formatString: #,0;#,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: fd209802-30e2-55e4-8ce3-ef3729a0480a
+
+	/// Females drawn to the right of the pyramid.
+	measure 'Pyramid Females' = CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Female" ) )
+		formatString: #,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 65d42a0e-d91e-51d6-8448-ccfbf6a3acfd
+
+	/// Saudi males (pyramid, left side).
+	measure 'Saudi Males' = - CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Male" ), KEEPFILTERS ( Nationality[Nationality] = "Saudi" ) )
+		formatString: #,0;#,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 48147ee3-a9fd-565e-ac5b-5637c1caac9b
+
+	/// Saudi females (pyramid, right side).
+	measure 'Saudi Females' = CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Female" ), KEEPFILTERS ( Nationality[Nationality] = "Saudi" ) )
+		formatString: #,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 2835064e-969a-5909-b3f2-33c85823e2ad
+
+	/// Non-Saudi males (pyramid, left side).
+	measure 'Non-Saudi Males' = - CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Male" ), KEEPFILTERS ( Nationality[Nationality] = "Non-Saudi" ) )
+		formatString: #,0;#,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: ee9852e6-d5af-58b4-9b60-da98e2121185
+
+	/// Non-Saudi females (pyramid, right side).
+	measure 'Non-Saudi Females' = CALCULATE ( [Census Population], KEEPFILTERS ( Sex[Sex] = "Female" ), KEEPFILTERS ( Nationality[Nationality] = "Non-Saudi" ) )
+		formatString: #,0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 55ad8ee1-6cb0-50f2-b5a3-e6f4fed2b69d
+
+	/// Share of the population aged under 30.
+	measure 'Under 30 %' = DIVIDE ( CALCULATE ( [Census Population], AgePyramid[AgeOrder] < 6 ), [Census Population] )
+		formatString: 0.0%
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 9b5e453f-d60b-58c3-baf0-6f61b7014b50
+
+	/// Share aged 0-14.
+	measure 'Children 0-14 %' = DIVIDE ( CALCULATE ( [Census Population], AgePyramid[AgeOrder] < 3 ), [Census Population] )
+		formatString: 0.0%
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 3fe02842-1172-5a92-93c5-2ce696bb6bf1
+
+	/// Share aged 15-64.
+	measure 'Working Age 15-64 %' = DIVIDE ( CALCULATE ( [Census Population], AgePyramid[AgeOrder] >= 3, AgePyramid[AgeOrder] <= 12 ), [Census Population] )
+		formatString: 0.0%
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 700c96bb-bfa8-58bc-8c29-8a34ad307e09
+
+	/// Share aged 65 and over.
+	measure 'Aged 65+ %' = DIVIDE ( CALCULATE ( [Census Population], AgePyramid[AgeOrder] >= 13 ), [Census Population] )
+		formatString: 0.0%
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: d0c5667c-8ec0-5a82-adc0-e523eef0166c
+
+	/// Census 2022 median age for the region and nationality in context (national figures: 29.0 total, 25.4 Saudi, 33.9 non-Saudi).
+	measure 'Median Age' =
+			VAR _nat = SELECTEDVALUE ( Nationality[Nationality] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Regions[Region] ),
+			        SWITCH ( _nat, "Saudi", MAX ( Regions[MedianAgeSaudi] ), "Non-Saudi", MAX ( Regions[MedianAgeNonSaudi] ), MAX ( Regions[MedianAgeTotal] ) ),
+			        SWITCH ( _nat, "Saudi", 25.4, "Non-Saudi", 33.9, 29.0 )
+			    )
+		formatString: 0.0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: 2a65e764-2fa2-5ab2-ba19-91f36d158d96
+
+	/// Median age of Saudi nationals (2022).
+	measure 'Median Age Saudi' = IF ( HASONEVALUE ( Regions[Region] ), MAX ( Regions[MedianAgeSaudi] ), 25.4 )
+		formatString: 0.0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: d585d7d1-72d4-5dbc-8825-867787d3cc85
+
+	/// Median age of non-Saudi residents (2022).
+	measure 'Median Age Non-Saudi' = IF ( HASONEVALUE ( Regions[Region] ), MAX ( Regions[MedianAgeNonSaudi] ), 33.9 )
+		formatString: 0.0
+		displayFolder: 4. Age (Census 2022)
+		lineageTag: fd44149f-49d0-52dd-aab0-6958d1db7ba4
+
+	/// Longitude of the regional capital (for the bubble map).
+	measure 'Map Longitude' = MAX ( Regions[Longitude] )
+		formatString: 0.00
+		displayFolder: 5. Map
+		lineageTag: a12cf5a9-cd47-5aa1-b7f5-dcf40318e090
+
+	/// Latitude of the regional capital (for the bubble map).
+	measure 'Map Latitude' = MAX ( Regions[Latitude] )
+		formatString: 0.00
+		displayFolder: 5. Map
+		lineageTag: e78d2957-a4db-56dd-b518-706cd7f36c13
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 885bd6fc-6bd0-54dd-ad3a-444f403a2a36
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,43 @@
+/// Years 2010-2022 (2010 and 2022 are census years).
+table Year
+	lineageTag: e30d3d25-8911-51ab-8c42-78273ba75432
+
+	column Year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: f4a85233-c45f-5071-9f65-01a04f539a90
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Label'
+		dataType: string
+		lineageTag: 8be529f6-78a0-5485-8a60-110747aa446b
+		summarizeBy: none
+		sourceColumn: Year Label
+		sortByColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Census Year'
+		dataType: boolean
+		lineageTag: 0164ada9-980f-5fba-b43b-8041857b7570
+		summarizeBy: none
+		sourceColumn: Is Census Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Year = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromList({2010..2022}, Splitter.SplitByNothing(), {"Year"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}}),
+				    AddLabel = Table.AddColumn(Typed, "Year Label", each Text.From([Year]), type text),
+				    AddCensus = Table.AddColumn(AddLabel, "Is Census Year", each [Year] = 2010 or [Year] = 2022, type logical)
+				in
+				    AddCensus
+
+	annotation PBI_ResultType = Table

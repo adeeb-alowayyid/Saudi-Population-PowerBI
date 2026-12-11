@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SaudiPopulation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7c1e9a52-3f4b-4d8e-9a61-2b5c8d7e6f10"
+  }
+}

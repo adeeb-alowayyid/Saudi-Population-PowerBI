@@ -1,0 +1,120 @@
+/// The 13 administrative regions, with Arabic names, capital coordinates and 2022 median age.
+table Regions
+	lineageTag: eb5fe6e4-1517-5df1-be07-4d719a55522a
+
+	column RegionID
+		dataType: string
+		isHidden
+		lineageTag: 785a9550-65cb-53d2-94f3-39cd3ebea6a3
+		summarizeBy: none
+		sourceColumn: RegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: a9510840-34c3-5d72-aaac-82a3bdfb2f03
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionShort
+		dataType: string
+		lineageTag: 4eb4f13d-5733-5f0d-b912-3828e02eaf54
+		summarizeBy: none
+		sourceColumn: RegionShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionArabic
+		dataType: string
+		lineageTag: 80680ce8-b2e1-5032-a503-8571758cdf9e
+		summarizeBy: none
+		sourceColumn: RegionArabic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Capital
+		dataType: string
+		dataCategory: City
+		lineageTag: 78dd9a47-c4bd-5090-b6c3-522162403b23
+		summarizeBy: none
+		sourceColumn: Capital
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		formatString: 0.00
+		dataCategory: Longitude
+		lineageTag: b45a7ffb-5dc7-5206-9c6f-96fb39ad69f4
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		formatString: 0.00
+		dataCategory: Latitude
+		lineageTag: 9366343f-9a91-5c06-8f5c-e10f6691f980
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedianAgeSaudi
+		dataType: double
+		formatString: 0.0
+		lineageTag: 62c7a87c-a0d5-52d4-8002-608df7e09cc6
+		summarizeBy: none
+		sourceColumn: MedianAgeSaudi
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedianAgeNonSaudi
+		dataType: double
+		formatString: 0.0
+		lineageTag: 65505bed-6c5d-59ee-a062-311de1de7fb0
+		summarizeBy: none
+		sourceColumn: MedianAgeNonSaudi
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedianAgeTotal
+		dataType: double
+		formatString: 0.0
+		lineageTag: c30cfd8b-f6dd-5228-b1d5-4f3c7a0316c2
+		summarizeBy: none
+		sourceColumn: MedianAgeTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\regions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" culture so ISO dates and decimals parse the same on any regional setting (e.g. ar-SA)
+				    Typed = Table.TransformColumnTypes(
+				      Promoted,
+				      {
+				        {"RegionID", type text},
+				        {"Region", type text},
+				        {"RegionShort", type text},
+				        {"RegionArabic", type text},
+				        {"Capital", type text},
+				        {"Longitude", type number},
+				        {"Latitude", type number},
+				        {"MedianAgeSaudi", type number},
+				        {"MedianAgeNonSaudi", type number},
+				        {"MedianAgeTotal", type number}
+				      },
+				      "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

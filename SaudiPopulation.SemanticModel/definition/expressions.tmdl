@@ -1,0 +1,6 @@
+/// Folder that contains the CSV files. Change it in Power BI: Transform data > Edit parameters.
+expression DataFolder = "C:\Saudi-Population-PowerBI\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6be9fa57-cb24-5bd4-b920-d23c2d7d9073
+
+	annotation PBI_ResultType = Text
+

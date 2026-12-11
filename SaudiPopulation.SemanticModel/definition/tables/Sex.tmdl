@@ -1,0 +1,32 @@
+/// Male / Female.
+table Sex
+	lineageTag: 3f20507a-135b-50e3-bf59-39c170bcc413
+
+	column Sex
+		dataType: string
+		lineageTag: 2a0f6f1f-1b76-5c6b-b046-d4594b02e5d0
+		summarizeBy: none
+		sourceColumn: Sex
+		sortByColumn: SexOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SexOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7952d59a-002e-5341-9057-e0d8616a8135
+		summarizeBy: none
+		sourceColumn: SexOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sex = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Sex = text, SexOrder = Int64.Type], {{"Male", 0}, {"Female", 1}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

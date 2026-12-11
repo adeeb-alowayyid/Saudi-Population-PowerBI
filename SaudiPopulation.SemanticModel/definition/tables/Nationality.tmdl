@@ -1,0 +1,32 @@
+/// Saudi / Non-Saudi.
+table Nationality
+	lineageTag: 0c1dc7ce-e410-5dae-ba15-ccffbf1324cf
+
+	column Nationality
+		dataType: string
+		lineageTag: 93a1553d-d9fc-5363-8aa3-d91a06d9a38d
+		summarizeBy: none
+		sourceColumn: Nationality
+		sortByColumn: NationalityOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column NationalityOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fff13396-1cf7-52c3-95a6-16ed80fbd769
+		summarizeBy: none
+		sourceColumn: NationalityOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Nationality = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Nationality = text, NationalityOrder = Int64.Type], {{"Saudi", 0}, {"Non-Saudi", 1}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

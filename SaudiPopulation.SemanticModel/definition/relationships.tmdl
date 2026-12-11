@@ -1,0 +1,32 @@
+relationship 6df5f9fb-de8b-5a07-9e12-a1a5f6845b58
+	fromColumn: RegionPopulation.RegionID
+	toColumn: Regions.RegionID
+
+relationship bd36db64-46b5-5d27-b8af-d6a8f3efcf1a
+	fromColumn: RegionPopulation.Year
+	toColumn: Year.Year
+
+relationship e745c48c-eb90-54af-b9c2-0f78616ec7a7
+	fromColumn: RegionPopulation.Nationality
+	toColumn: Nationality.Nationality
+
+relationship 7303d41e-c9fc-5fd9-a153-fce3d75c2b20
+	fromColumn: PopulationBySex.Year
+	toColumn: Year.Year
+
+relationship 2d6e677b-fe15-5425-b845-1a4a1628f51a
+	fromColumn: PopulationBySex.Nationality
+	toColumn: Nationality.Nationality
+
+relationship 6d6e03c5-9310-551b-8c1b-e23082c10f92
+	fromColumn: PopulationBySex.Sex
+	toColumn: Sex.Sex
+
+relationship 173cda96-e62b-5665-9ee1-d105242d761c
+	fromColumn: AgePyramid.Nationality
+	toColumn: Nationality.Nationality
+
+relationship be42713a-f802-5c8a-9116-652d9ca31867
+	fromColumn: AgePyramid.Sex
+	toColumn: Sex.Sex
+
