@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "4a6f88c8c85f97719d9e",
+  "name": "aa7a63aa54277377a500",
   "position": {
-    "x": 454.72,
-    "y": 502,
+    "x": 364,
+    "y": 430,
     "z": 15000,
-    "height": 194,
-    "width": 273.92,
+    "height": 226,
+    "width": 884,
     "tabOrder": 15000
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Nationality"
+                      "Entity": "Year"
                     }
                   },
-                  "Property": "Nationality"
+                  "Property": "Year Label"
                 }
               },
-              "queryRef": "Nationality.Nationality"
+              "queryRef": "Year.Year Label"
             }
           ]
         },
@@ -40,53 +40,82 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Population"
+                  "Property": "Males"
                 }
               },
-              "queryRef": "_Measures.Total Population"
+              "queryRef": "_Measures.Males"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Females"
+                }
+              },
+              "queryRef": "_Measures.Females"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Year"
+                  }
+                },
+                "Property": "Year Label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
+      "dataPoint": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Category, percent of total'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3FB8AF'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Males"
           }
-        }
-      ],
-      "legend": [
+        },
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Females"
           }
         }
       ]

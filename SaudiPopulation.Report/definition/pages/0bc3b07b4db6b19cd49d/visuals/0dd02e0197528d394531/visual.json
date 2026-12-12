@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "697b79825fb8e2c396b3",
+  "name": "0dd02e0197528d394531",
   "position": {
-    "x": 654.0,
-    "y": 254,
-    "z": 13000,
-    "height": 194,
-    "width": 594.0,
-    "tabOrder": 13000
+    "x": 32,
+    "y": 464,
+    "z": 12000,
+    "height": 192,
+    "width": 300,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Regions"
+                      "Entity": "Nationality"
                     }
                   },
-                  "Property": "RegionShort"
+                  "Property": "Nationality"
                 }
               },
-              "queryRef": "Regions.RegionShort"
+              "queryRef": "Nationality.Nationality"
             }
           ]
         },
@@ -40,31 +40,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Growth %"
+                  "Property": "Sex Ratio"
                 }
               },
-              "queryRef": "_Measures.Growth %"
+              "queryRef": "_Measures.Sex Ratio"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Growth %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -90,7 +72,24 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6A766F'"
+                      "Value": "'#C9D6D3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3FB8AF'"
                     }
                   }
                 }

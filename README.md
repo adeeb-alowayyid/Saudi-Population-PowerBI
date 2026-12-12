@@ -25,12 +25,21 @@ Every number comes from the **General Authority for Statistics (GASTAT)**, using
 
 | Page | What it answers |
 |---|---|
-| **Kingdom overview** | Total population, growth and CAGR, Saudi share, the year-by-year trend by nationality, a bubble map of where people live, and a regional scorecard with Arabic region names |
-| **Regions** | Each region's trend, growth ranking, Saudi share, and median age (Saudi vs non-Saudi) |
+| **Kingdom overview** | Total population, growth and CAGR, Saudi share, the year-by-year trend by nationality, population by region, and a regional scorecard with Arabic region names |
+| **Regions** | A map of the 13 regions with population bubbles, each region's growth ranking, the population trend, and median age (Saudi vs non-Saudi) |
 | **Nationality & gender** | Saudi vs non-Saudi trends (including the 2016 non-Saudi peak), year-on-year change, and males vs females |
 | **Age structure (census 2022)** | Two population pyramids, Saudi and non-Saudi, plus child, working-age and 65+ shares |
 
-Every page has a **year-range slider** plus region and nationality filters, synced across pages. Navigation pills in the header move between pages.
+Every page has a **year-range slider** plus region and nationality filters, synced across pages. Numbered chapter buttons in the footer move between pages.
+
+## 🎨 Design: "Najd Night"
+
+A dark, bilingual (English / Arabic) theme built around Saudi identity. Every element is drawn in code (`scripts/render_backgrounds.py`), so the artwork and the visuals share one layout file (`scripts/design.py`) and line up exactly.
+
+- **Palette:** night-sky navy, Saudi green for Saudi nationals, desert gold for non-Saudi residents, turquoise for males.
+- **On every page:** an eight-point star (khatam) logo, stepped **Najdi crenellations** (as on the mud walls of At-Turaif, Diriyah) along the header, an **Al Sadu** weave band above the navigation, a faint geometric-star lattice, and Arabic titles set in **Reem Kufi** and **Tajawal**.
+- **One header motif per chapter:** the Riyadh skyline (Kingdom Centre and Al Faisaliah), a Najdi mud fort with palms, a palm grove over dunes, and **Hijazi roshan** windows.
+- **Region map:** real region boundaries (Natural Earth) are rendered to an image and used as the scatter chart's plot-area background. The axes are fixed to the same longitude and latitude extent, so each bubble sits on its regional capital with no map service needed.
 
 ### Screenshots
 | Regions | Nationality & gender | Age 2022 |
@@ -50,7 +59,7 @@ Every page has a **year-range slider** plus region and nationality filters, sync
   RETURN IF ( _n > 0, ( [Total Population] / [Population (Start Year)] ) ^ ( 1 / _n ) - 1 )
   ```
 - **Population pyramid** without a custom visual: males are a negative measure with the format string `#,0;#,0`, so they plot to the left but display as positive numbers.
-- **Bubble "map" that works offline:** a scatter chart plots each region at its capital's longitude and latitude, so it needs no map service or tenant setting.
+- **Map that works offline:** a scatter chart plots each region at its capital's longitude and latitude on top of a rendered map of the regions, so it needs no map service or tenant setting.
 - **Data checks:** `scripts/build_data.py` asserts that every regional breakdown adds up to GASTAT's published national totals for every year.
 
 📘 [DAX measures catalogue](docs/dax-measures.md) · 32 measures in 5 folders
@@ -74,7 +83,7 @@ Every page has a **year-range slider** plus region and nationality filters, sync
 
 ## 🛠️ Built with
 
-`Power BI Desktop` · `Power Query (M)` · `DAX` · `Star schema` · `PBIP / TMDL / PBIR` · `Python` (data checks, page artwork rendered with Cairo, icons from Lucide)
+`Power BI Desktop` · `Power Query (M)` · `DAX` · `Star schema` · `PBIP / TMDL / PBIR` · `Python` (data checks; page artwork rendered with Cairo and Pillow/HarfBuzz for Arabic; icons from Lucide; fonts Reem Kufi and Tajawal, OFL; boundaries from Natural Earth)
 
 ---
 
@@ -94,6 +103,9 @@ Every page has a **year-range slider** plus region and nationality filters, sync
 - **غير السعوديين:** وصل عددهم لأعلى مستوى في **2016 (14.6 مليون)**، ونزل **15%** إلى 12.4 مليون في 2021، وبعدها رجع يرتفع.
 - **توازن الجنسين:** عند السعوديين متقارب، **101 ذكر لكل 100 أنثى**. وعند غير السعوديين **326 ذكر لكل 100 أنثى**.
 - **الأعمار:** **51%** من السكان أعمارهم أقل من 30 سنة، وعند السعوديين النسبة **63%**. والعمر الوسيط للسعوديين **25.4** سنة، ولغير السعوديين **33.9**.
+
+### 🎨 التصميم: «ليل نجد»
+تصميم ليلي غامق وثنائي اللغة، مستوحى من الهوية السعودية: شعار النجمة الثمانية، وشرفات نجدية متدرجة مثل أسوار الطريف في الدرعية، وشريط من نقش السدو، وعناوين عربية بخط ريم كوفي وتجوّل. ولكل صفحة رمز خاص في الترويسة: أفق الرياض (برج المملكة والفيصلية)، وقصر طيني نجدي مع نخيل، وواحة نخيل، ورواشين حجازية. وصفحة المناطق فيها خريطة بحدود المناطق الـ13، وعليها فقاعات تمثل عدد السكان.
 
 ### 🚀 طريقة الفتح
 افتح `SaudiPopulation.pbip`. وإذا المجلد في مسار غير `C:\Saudi-Population-PowerBI`، غيّر **DataFolder** من **Transform data ← Edit parameters**، وبعدها اضغط **Refresh**.

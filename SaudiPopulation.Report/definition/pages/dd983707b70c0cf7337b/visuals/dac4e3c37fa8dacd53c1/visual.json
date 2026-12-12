@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "dac4e3c37fa8dacd53c1",
   "position": {
-    "x": 654.0,
-    "y": 254,
+    "x": 364,
+    "y": 132,
     "z": 10000,
-    "height": 442,
-    "width": 594.0,
+    "height": 524,
+    "width": 428.0,
     "tabOrder": 10000
   },
   "visual": {
@@ -40,10 +40,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Non-Saudi Males"
+                  "Property": "Saudi Males"
                 }
               },
-              "queryRef": "_Measures.Non-Saudi Males"
+              "queryRef": "_Measures.Saudi Males"
             },
             {
               "field": {
@@ -53,10 +53,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Non-Saudi Females"
+                  "Property": "Saudi Females"
                 }
               },
-              "queryRef": "_Measures.Non-Saudi Females"
+              "queryRef": "_Measures.Saudi Females"
             }
           ]
         }
@@ -131,6 +131,44 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3FB8AF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Saudi Males"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Saudi Females"
           }
         }
       ]

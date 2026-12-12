@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "5a24ce7d0277c71c0442",
+  "name": "76a6899c788ed8ff0a0a",
   "position": {
-    "x": 32,
-    "y": 254,
-    "z": 12000,
-    "height": 194,
-    "width": 716.0,
-    "tabOrder": 12000
+    "x": 364,
+    "y": 132,
+    "z": 13000,
+    "height": 238,
+    "width": 499.04,
+    "tabOrder": 13000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -40,27 +40,23 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Population"
+                  "Property": "Saudi Population"
                 }
               },
-              "queryRef": "_Measures.Total Population"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "_Measures.Saudi Population"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Nationality"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Nationality"
+                  "Property": "Non-Saudi Population"
                 }
               },
-              "queryRef": "Nationality.Nationality"
+              "queryRef": "_Measures.Non-Saudi Population"
             }
           ]
         }
@@ -83,6 +79,66 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DB36A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Saudi Population"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Non-Saudi Population"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "background": [

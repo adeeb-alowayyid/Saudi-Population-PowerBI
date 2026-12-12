@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "8b23ab4de49a689112f9",
+  "name": "26d94ea6a60d7b6b80e3",
   "position": {
-    "x": 32,
-    "y": 254,
-    "z": 12000,
-    "height": 194,
-    "width": 691.6,
-    "tabOrder": 12000
+    "x": 820.0,
+    "y": 132,
+    "z": 11000,
+    "height": 524,
+    "width": 428.0,
+    "tabOrder": 11000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Year"
+                      "Entity": "AgePyramid"
                     }
                   },
-                  "Property": "Year Label"
+                  "Property": "AgeGroup"
                 }
               },
-              "queryRef": "Year.Year Label"
+              "queryRef": "AgePyramid.AgeGroup"
             }
           ]
         },
@@ -40,10 +40,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Saudi Population"
+                  "Property": "Non-Saudi Males"
                 }
               },
-              "queryRef": "_Measures.Saudi Population"
+              "queryRef": "_Measures.Non-Saudi Males"
             },
             {
               "field": {
@@ -53,10 +53,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Non-Saudi Population"
+                  "Property": "Non-Saudi Females"
                 }
               },
-              "queryRef": "_Measures.Non-Saudi Population"
+              "queryRef": "_Measures.Non-Saudi Females"
             }
           ]
         }
@@ -68,36 +68,107 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Year"
+                    "Entity": "AgePyramid"
                   }
                 },
-                "Property": "Year Label"
+                "Property": "AgeGroup"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
       }
     },
     "objects": {
-      "lineStyles": [
+      "labels": [
         {
           "properties": {
-            "strokeWidth": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
-            "showMarker": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3FB8AF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Non-Saudi Males"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Non-Saudi Females"
           }
         }
       ]

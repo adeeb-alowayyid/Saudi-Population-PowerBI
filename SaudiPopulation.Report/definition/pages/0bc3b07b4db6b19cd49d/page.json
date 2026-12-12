@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
   "name": "0bc3b07b4db6b19cd49d",
-  "displayName": "Nationality & Gender",
+  "displayName": "Nationality & Sex",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -54,7 +54,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#073D29'"
+                    "Value": "'#060C13'"
                   }
                 }
               }

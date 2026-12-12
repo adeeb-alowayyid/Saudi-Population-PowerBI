@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "efe940e6846da2403d15",
   "position": {
-    "x": 32,
-    "y": 502,
+    "x": 891.04,
+    "y": 132,
     "z": 14000,
-    "height": 194,
-    "width": 716.0,
+    "height": 238,
+    "width": 356.96,
     "tabOrder": 14000
   },
   "visual": {
@@ -40,23 +40,27 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Males"
+                  "Property": "YoY Growth %"
                 }
               },
-              "queryRef": "_Measures.Males"
-            },
+              "queryRef": "_Measures.YoY Growth %"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures"
+                      "Entity": "Nationality"
                     }
                   },
-                  "Property": "Females"
+                  "Property": "Nationality"
                 }
               },
-              "queryRef": "_Measures.Females"
+              "queryRef": "Nationality.Nationality"
             }
           ]
         }
@@ -79,6 +83,92 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1DB36A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Nationality"
+                          }
+                        },
+                        "Property": "Nationality"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Saudi'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Nationality"
+                          }
+                        },
+                        "Property": "Nationality"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Non-Saudi'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "background": [

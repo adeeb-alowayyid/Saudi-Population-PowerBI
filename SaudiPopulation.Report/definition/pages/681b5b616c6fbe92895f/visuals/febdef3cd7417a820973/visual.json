@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "febdef3cd7417a820973",
   "position": {
-    "x": 32,
-    "y": 502,
+    "x": 876,
+    "y": 132,
     "z": 14000,
-    "height": 194,
-    "width": 346.4,
+    "height": 238,
+    "width": 372,
     "tabOrder": 14000
   },
   "visual": {
@@ -40,10 +40,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Saudi Share %"
+                  "Property": "Growth %"
                 }
               },
-              "queryRef": "_Measures.Saudi Share %"
+              "queryRef": "_Measures.Growth %"
             }
           ]
         }
@@ -58,7 +58,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Saudi Share %"
+                "Property": "Growth %"
               }
             },
             "direction": "Descending"
@@ -90,7 +90,24 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6A766F'"
+                      "Value": "'#C9D6D3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9B45A'"
                     }
                   }
                 }

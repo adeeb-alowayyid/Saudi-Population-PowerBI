@@ -7,7 +7,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Atlas_Theme.json",
+      "name": "Najd_Night_Theme.json",
       "reportVersionAtImport": "5.61",
       "type": "RegisteredResources"
     }
@@ -52,8 +52,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Atlas_Theme.json",
-          "path": "Atlas_Theme.json",
+          "name": "Najd_Night_Theme.json",
+          "path": "Najd_Night_Theme.json",
           "type": "CustomTheme"
         },
         {
@@ -74,6 +74,11 @@
         {
           "name": "bg_4_age.png",
           "path": "bg_4_age.png",
+          "type": "Image"
+        },
+        {
+          "name": "map_regions.png",
+          "path": "map_regions.png",
           "type": "Image"
         }
       ]
